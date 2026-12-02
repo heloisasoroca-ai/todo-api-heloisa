@@ -3,62 +3,66 @@
 const tarefaService = require("../services/tarefaService");
 
 async function listar(req, res) {
-  const tarefas = await tarefaService.listarTarefas(req.query);
-  res.status(200).json(tarefas);
+const tarefas = await tarefaService.listarTarefas(req.query);
+res.status(200).json(tarefas);
 }
 
+
 async function buscarPorId(req, res) {
-  const tarefa = await tarefaService.buscarTarefaPorId(req.params.id);
-  if (!tarefa) {
-    res.status(404).json({ erro: "Tarefa nao encontrada" });
-    return;
-  }
-  res.status(200).json(tarefa);
+const tarefa = await tarefaService.buscarTarefaPorId(req.params.id);
+if (!tarefa) {
+res.status(404).json({ erro: "Tarefa nao encontrada" });
+return;
 }
+res.status(200).jason(tarefa);
+} 
+
 
 async function criar(req, res) {
   const erro = tarefaService.validarTarefa(req.body, true);
-  if (erro) {
-    res.status(400).json({ erro: erro });
-    return;
-  }
-
-  const novaTarefa = await tarefaService.criarTarefa(req.body);
-  res.status(201).json(novaTarefa);
+if (erro) {
+res.status(400).json({ erro: erro });
+return;
 }
 
-async function atualizar(req, res) {
-  const tarefaAtualizada = await tarefaService.atualizarTarefa(req.params.id, req.body);
-  if (!tarefaAtualizada) {
-    res.status(404).json({ erro: "Tarefa nao encontrada" });
-    return;
-  }
-  res.status(200).json(tarefaAtualizada);
+const novaTarefa = await tarefaService.criarTarefa(req.body);
+res.status(201).json(novaTarefa);
 }
 
-async function atualizarParcial(req, res) {
-  const tarefaAtualizada = await tarefaService.atualizarParcialTarefa(req.params.id, req.body);
-  if (!tarefaAtualizada) {
-    res.status(404).json({ erro: "Tarefa nao encontrada" });
-    return;
-  }
-  res.status(200).json(tarefaAtualizada);
+async function atualizar(req, res, next) {
+  const erro = tarefaService.validarTarefa(req.body, true);
+if (erro) {
+res.status(400).json({ erro: erro });
+return;
 }
 
-async function deletar(req, res) {
-  const deletada = await tarefaService.deletarTarefa(req.params.id);
-  if (!deletada) {
-    res.status(404).json({ erro: "Tarefa nao encontrada" });
-    return;
-  }
-  res.status(204).send();
+  const tarefa = tarefaService.validarTarefa(req.params.id, req.body);
+res.status(200).json(tarefa);
 }
+
+
+async function atualizarTarefaParcial(req, res) {
+
+  const tarefa = await tarefaService.atualizarTarefaParcial(req.params.id, req.body);
+res.status(200).json(tarefa);
+}
+
+
+async function deletar (req, res){
+    const deletar = req.params.deletar;
+    res.status(204).send()
+    if(!deletar) {
+      res.status(404).json({erro: "Erro ao deletar tarefa"});
+      return;
+    }
+  }
+
 
 module.exports = {
   listar,
   buscarPorId,
   criar,
   atualizar,
-  atualizarParcial,
+  atualizarTarefaParcial,
   deletar
-}
+};
