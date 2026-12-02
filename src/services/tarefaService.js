@@ -5,7 +5,7 @@ const { db } = require("../config/db");
 const PRIORIDADES = ["baixa", "media", "alta"];
 const STATUS = ["a_fazer", "fazendo", "feita"];
 
-async function listarTarefas(filtros) {
+async function listarTarefas(filtros = {}) {
 const [linhas] = await db.query("SELECT * FROM tarefas");
 let resultado = linhas;
 if (filtros.status) {

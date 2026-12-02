@@ -15,7 +15,7 @@ router.post("/", tarefaController.criar);
 
 router.put("/:id", validarId, tarefaController.atualizar);
 
-router.patch("/:id", validarId, tarefaController.atualizarTarefaParcial);
+router.patch("/:id", validarId, tarefaController.atualizarParcialTarefa);
 
 router.delete("/:id", validarId, tarefaController.deletar);
 
