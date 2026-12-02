@@ -12,9 +12,9 @@ titulo VARCHAR(100) NOT NULL,
 prioridade VARCHAR(10) NOT NULL,
 status VARCHAR(10) NOT NULL
 );
-INSERT INTO tarefas (titulo, prioridade, status) VALUES
-('Estudar para a prova de PBE', 'alta', 'fazendo'),
-('Lavar a louça', 'media', 'feita'),
-('Arrumar o quarto', 'baixa', 'a fazer');
+INSERT INTO tarefas (id, titulo, prioridade, status) VALUES
+(1, 'Estudar para a prova de PBE', 'alta', 'fazendo'),
+(2, 'Lavar a louça', 'media', 'feita'),
+(3, 'Arrumar o quarto', 'baixa', 'a fazer');
 
 SELECT * FROM tarefas;
