@@ -19,12 +19,11 @@ res.status(200).jason(tarefa);
 
 
 async function criar(req, res) {
-  const erro = tarefaService.validarTarefa(req.body, true);
-if (erro) {
-res.status(400).json({ erro: erro });
-return;
+const novaTarefa = await tarefaService.criarTarefa(req.body);
+res.status(200).json(novaTarefa);
 }
 
+{
 const novaTarefa = await tarefaService.criarTarefa(req.body);
 res.status(201).json(novaTarefa);
 }
