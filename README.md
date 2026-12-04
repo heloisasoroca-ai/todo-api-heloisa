@@ -64,7 +64,6 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 **Placar do `npm run conferir`:** Sprint 1: 14 de 14 · Sprint 2: 8 de 8 · Bônus: 5 de 5
 
 ## Reflexão final
-
-- **O que aprendi:** _(preencher)_
-- **O que foi mais difícil:** _(preencher)_
-- **O que eu faria diferente:** _(preencher)_
+- **O que aprendi:** Aprendi a estruturar uma API REST usando o padrão MVC (routes, controllers e services), conectar o Node.js com o banco de dados MySQL, relacionar tabelas com chave estrangeira e fazer consultas usando JOIN. Também entendi na prática como organizar as etapas de um projeto usando quadro Kanban e commits separados no GitHub.
+- **O que foi mais difícil:** A parte mais desafiadora foi configurar o ambiente local (Node.js, permissões do terminal e conexão com o MySQL), além de lidar com os tratamentos de erros e chaves estrangeiras para retornar os status HTTP certos (como 400 e 409) sem quebrar a aplicação.
+- **O que eu faria diferente:** Eu teria feito os commits separados logo após concluir cada história desde o início e tirado os prints do quadro Kanban no momento exato de cada etapa, para não acumular tudo para o final.
