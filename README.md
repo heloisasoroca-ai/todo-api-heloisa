@@ -14,11 +14,20 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 
 ## Endpoints
 
-_(Sprint 2: uma linha para cada rota da API)_
-
 | Método | Rota | O que faz | Status de sucesso |
 |---|---|---|:---:|
-| GET | /tarefas | _(preencher)_ | 200 |
+| GET | /tarefas | Lista todas as tarefas | 200 |
+| GET | /tarefas/:id | Busca uma tarefa pelo ID | 200 |
+| POST | /tarefas | Cadastra uma nova tarefa | 201 |
+| PUT | /tarefas/:id | Atualiza todos os dados de uma tarefa | 200 |
+| PATCH | /tarefas/:id | Atualiza parcialmente os dados de uma tarefa | 200 |
+| DELETE | /tarefas/:id | Apaga uma tarefa pelo ID | 204 |
+| GET | /categorias | Lista todas as categorias | 200 |
+| GET | /categorias/:id | Busca uma categoria pelo ID | 200 |
+| POST | /categorias | Cadastra uma nova categoria | 201 |
+| PUT | /categorias/:id | Atualiza o nome de uma categoria | 200 |
+| PATCH | /categorias/:id | Atualiza parcialmente uma categoria | 200 |
+| DELETE | /categorias/:id | Apaga uma categoria pelo ID | 204 |
 
 ## Diagrama de classes
 
@@ -40,7 +49,7 @@ _(Sprint 2: uma linha para cada rota da API)_
 
 ![Quadro no fim do Sprint 1](docs/sprint1-fim.png)
 
-**Placar do `npm run conferir`:** Sprint 1: _(preencher)_ de 14 · Bônus: _(preencher)_ de 5
+**Placar do `npm run conferir`:** Sprint 1: 14 de 14 · Bônus: 2 de 5
 
 ## Sprint 2 — Categorias e relacionamento
 
@@ -52,7 +61,7 @@ _(Sprint 2: uma linha para cada rota da API)_
 
 ![Quadro no fim do Sprint 2](docs/sprint2-fim.png)
 
-**Placar do `npm run conferir`:** Sprint 1: _(preencher)_ de 14 · Sprint 2: _(preencher)_ de 8 · Bônus: _(preencher)_ de 5
+**Placar do `npm run conferir`:** Sprint 1: 14 de 14 · Sprint 2: 8 de 8 · Bônus: 5 de 5
 
 ## Reflexão final
 
